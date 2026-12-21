@@ -1,0 +1,65 @@
+{
+  "siteTitle": "MyLife — Documentação",
+  "siteDescription": "Documentação técnica e operacional do Hub pessoal modular MyLife, estruturada para pessoas e agentes.",
+  "language": "pt-BR",
+  "outputDirectory": "dist",
+  "framework": {
+    "name": "Aurelius",
+    "version": "0.7.0"
+  },
+  "brand": {
+    "title": "MyLife",
+    "kicker": "hub pessoal modular",
+    "name": "MyLife — Documentação",
+    "logoSource": "assets/logo.svg",
+    "logoAlt": "Logo do MyLife"
+  },
+  "repository": {
+    "url": "https://github.com/BrunoKB2/MyLife"
+  },
+  "navigation": {
+    "primary": [
+      "home",
+      "architecture",
+      "security",
+      "self-hosting"
+    ],
+    "sections": [
+      {
+        "label": "Visão Geral",
+        "items": [
+          "home",
+          "architecture"
+        ]
+      },
+      {
+        "label": "Segurança e Qualidade",
+        "items": [
+          "security",
+          "quality-and-testing"
+        ]
+      },
+      {
+        "label": "Operação",
+        "items": [
+          "self-hosting"
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "left": "MyLife (MIT)",
+    "right": "Documentação estruturada para humanos e agentes"
+  },
+  "colors": {
+    "paper": "#faf8f8",
+    "paper2": "#f1eeee",
+    "ink": "#2b2b2b",
+    "muted": "#4e4e4e",
+    "soft": "#777777",
+    "rule": "rgba(43, 43, 43, 0.14)",
+    "accent": "#84a59d",
+    "accentTint": "rgba(132, 165, 157, 0.16)",
+    "link": "#284b63"
+  }
+}

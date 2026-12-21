@@ -1,0 +1,29 @@
+{
+  "name": "mylife",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modular personal hub connecting independent self-hostable web apps.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "docs:check:pt": "aurelius check --site docs/pt-BR",
+    "docs:check:en": "aurelius check --site docs/en",
+    "docs:check": "npm run docs:check:pt && npm run docs:check:en",
+    "docs:build:pt": "aurelius build --site docs/pt-BR",
+    "docs:build:en": "aurelius build --site docs/en",
+    "docs:build": "npm run docs:build:pt && npm run docs:build:en",
+    "test:foundation": "node --test tests/foundation/*.test.mjs",
+    "test:regression": "node --test tests/regression/*.test.mjs",
+    "test": "npm run test:regression && npm run test:foundation",
+    "check": "npm run docs:check && npm test"
+  },
+  "devDependencies": {
+    "@avw/aurelius": "https://github.com/ArthurWillers/Aurelius/archive/33e8271ca864fc19d10aae5f82d1b53857ef079b.tar.gz"
+  },
+  "overrides": {
+    "katex": "^0.19.1"
+  }
+}
