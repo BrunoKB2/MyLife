@@ -1,0 +1,171 @@
+{
+  "id": "mylife-architecture",
+  "kind": "architecture",
+  "title": "MyLife Topology on Google Cloud Starter Tier",
+  "description": "The Hub and individual apps share Firebase Auth identity while keeping isolated Cloud Run services, dedicated named Firestore databases, and an isolated staging environment.",
+  "summary": "The browser authenticates via Firebase Auth and accesses the Hub, Staging, or the 4 apps on Cloud Run. Each service writes strictly to its dedicated named Cloud Firestore Enterprise database.",
+  "sourceRefs": [
+    "../adr/0001-stack-node-ts-cloud-run.md",
+    "../adr/0003-banco-firestore-por-app.md",
+    "../threat-model.md"
+  ],
+  "zones": [
+    {
+      "label": "ACCESS AND IDENTITY",
+      "x": 40,
+      "y": 48,
+      "width": 224,
+      "height": 360
+    },
+    {
+      "label": "CLOUD RUN (NODE 24)",
+      "x": 304,
+      "y": 48,
+      "width": 448,
+      "height": 360
+    },
+    {
+      "label": "ISOLATED FIRESTORE",
+      "x": 792,
+      "y": 48,
+      "width": 256,
+      "height": 360
+    }
+  ],
+  "nodes": [
+    {
+      "id": "browser",
+      "kind": "input",
+      "tag": "CLIENT",
+      "label": "Browser",
+      "detail": "React + PT/EN i18n",
+      "x": 72,
+      "y": 96,
+      "width": 160,
+      "height": 104
+    },
+    {
+      "id": "auth",
+      "kind": "backend",
+      "tag": "IDENTITY",
+      "label": "Firebase Auth",
+      "detail": "Google & verified email",
+      "x": 72,
+      "y": 248,
+      "width": 160,
+      "height": 104
+    },
+    {
+      "id": "hub",
+      "kind": "focal",
+      "tag": "PORTAL",
+      "label": "MyLife Hub",
+      "detail": "allowlist & catalog",
+      "x": 336,
+      "y": 96,
+      "width": 176,
+      "height": 104
+    },
+    {
+      "id": "apps",
+      "kind": "backend",
+      "tag": "MODULES",
+      "label": "4 Applications",
+      "detail": "Estoque to Jogo",
+      "x": 544,
+      "y": 96,
+      "width": 176,
+      "height": 104
+    },
+    {
+      "id": "staging",
+      "kind": "backend",
+      "tag": "STAGING",
+      "label": "Hub Staging",
+      "detail": "100% synthetic data",
+      "x": 336,
+      "y": 248,
+      "width": 176,
+      "height": 104
+    },
+    {
+      "id": "hub-db",
+      "kind": "store",
+      "tag": "DATABASE",
+      "label": "mylife-hub-db",
+      "detail": "audited rules",
+      "x": 824,
+      "y": 88,
+      "width": 192,
+      "height": 88
+    },
+    {
+      "id": "apps-db",
+      "kind": "store",
+      "tag": "DATABASES",
+      "label": "mylife-*-db",
+      "detail": "1 DB per app",
+      "x": 824,
+      "y": 196,
+      "width": 192,
+      "height": 88
+    },
+    {
+      "id": "staging-db",
+      "kind": "store",
+      "tag": "STAGING",
+      "label": "staging-db",
+      "detail": "isolated from prod",
+      "x": 824,
+      "y": 304,
+      "width": 192,
+      "height": 84
+    }
+  ],
+  "edges": [
+    {
+      "id": "login",
+      "from": "browser",
+      "to": "auth",
+      "label": "AUTHENTICATES"
+    },
+    {
+      "id": "visit-hub",
+      "from": "browser",
+      "to": "hub",
+      "label": "HTTPS + TOKEN",
+      "tone": "accent"
+    },
+    {
+      "id": "verify",
+      "from": "hub",
+      "to": "auth",
+      "label": "VERIFIES TOKEN"
+    },
+    {
+      "id": "health",
+      "from": "hub",
+      "to": "apps",
+      "label": "CATALOG & HEALTH",
+      "tone": "link"
+    },
+    {
+      "id": "persist-hub",
+      "from": "hub",
+      "to": "hub-db",
+      "label": "WRITES"
+    },
+    {
+      "id": "persist-apps",
+      "from": "apps",
+      "to": "apps-db",
+      "label": "ISOLATES PER APP"
+    },
+    {
+      "id": "persist-staging",
+      "from": "staging",
+      "to": "staging-db",
+      "label": "SYNTHETIC SEED"
+    }
+  ]
+}
